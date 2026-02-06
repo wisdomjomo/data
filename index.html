@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JomoTech | Mastery OS</title>
+
+    <meta name="title" content="JomoTech | Mastery OS">
+    <meta name="description" content="A comprehensive 15-phase Data Analytics mastery operating system for elite analysts.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jomotech.com/">
+    <meta property="og:title" content="JomoTech | Mastery OS">
+    <meta property="og:description" content="Master Data Analytics with a structured 15-phase curriculum and proficiency exams.">
+    <meta property="og:image" content="https://jomotech.com/og-image.jpg">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://jomotech.com/">
+    <meta property="twitter:title" content="JomoTech | Mastery OS">
+    <meta property="twitter:description" content="Master Data Analytics with a structured 15-phase curriculum and proficiency exams.">
+    <meta property="twitter:image" content="https://jomotech.com/twitter-image.jpg">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root[data-theme="dark"] {
+            --bg: #020617; --surface: #0f172a; --card: #1e293b; --primary: #38bdf8;
+            --secondary: #818cf8; --accent: #f472b6; --success: #22c55e;
+            --text-vivid: #f8fafc; --text-dim: #94a3b8; --border: #334155;
+        }
+        :root[data-theme="light"] {
+            --bg: #f1f5f9; --surface: #ffffff; --card: #f8fafc; --primary: #0284c7;
+            --secondary: #4f46e5; --accent: #db2777; --success: #16a34a;
+            --text-vivid: #0f172a; --text-dim: #475569; --border: #cbd5e1;
+        }
+        :root[data-theme="blue"] {
+            --bg: #001e3c; --surface: #0a1929; --card: #132f4c; --primary: #66b2ff;
+            --secondary: #3399ff; --accent: #00ffcc; --success: #66ffa6;
+            --text-vivid: #ffffff; --text-dim: #b2bac2; --border: #1e4976;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.2s ease; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text-vivid); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+        .mobile-nav-bar { display: none; position: fixed; top: 0; width: 100%; height: 60px; background: var(--surface); border-bottom: 1px solid var(--border); z-index: 1000; padding: 0 20px; align-items: center; justify-content: space-between; }
+        .sidebar { width: 320px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; z-index: 900; }
+        .main-content { flex-grow: 1; padding: 40px; max-width: 1000px; margin: 0 auto; width: 100%; }
+        .right-panel { width: 360px; background: var(--surface); border-left: 1px solid var(--border); padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+
+        .nav-header { padding: 30px; border-bottom: 1px solid var(--border); }
+        .theme-dots { display: flex; gap: 10px; margin: 15px 0; }
+        .dot { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+        .dot.active { border-color: var(--primary); transform: scale(1.2); }
+
+        .phase-list { flex-grow: 1; overflow-y: auto; padding: 15px; }
+        .phase-item { padding: 14px 18px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-dim); }
+        .phase-item.active { background: var(--card); color: var(--primary); border: 1px solid var(--primary); }
+        .phase-item.locked { opacity: 0.3; cursor: not-allowed; }
+
+        .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 25px; margin-bottom: 25px; }
+        .skill-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border-radius: 12px; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; }
+        .skill-item:hover { border-color: var(--primary); }
+        .skill-item.selected { border-color: var(--primary); background: var(--border); }
+
+        .resource-link { display: inline-block; margin-top: 15px; color: var(--primary); font-weight: 800; text-decoration: none; font-size: 0.85rem; }
+        .resource-link:hover { text-decoration: underline; }
+
+        .schedule-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; }
+        .schedule-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); color: var(--text-vivid); }
+
+        .btn { padding: 14px 24px; border-radius: 12px; border: none; font-weight: 800; cursor: pointer; font-size: 0.9rem; text-align: center; }
+        .btn-primary { background: var(--primary); color: #000; width: 100%; }
+        .btn-exam { background: linear-gradient(135deg, var(--accent), var(--secondary)); color: white; width: 100%; margin-top: 10px; }
+
+        .exam-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .opt-btn { display: block; width: 100%; max-width: 550px; padding: 16px; margin: 10px 0; background: var(--card); border: 1px solid var(--border); color: var(--text-vivid); border-radius: 12px; cursor: pointer; text-align: left; }
+
+        @media (max-width: 1200px) { .right-panel { display: none; } }
+        @media (max-width: 768px) {
+            .mobile-nav-bar { display: flex; }
+            .sidebar { position: fixed; left: -100%; top: 60px; height: calc(100vh - 60px); }
+            .sidebar.open { left: 0; }
+            .main-content { padding: 80px 20px 40px; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+<div class="mobile-nav-bar">
+    <h2 style="letter-spacing: -1px;">JOMO<span style="color:var(--primary)">TECH</span></h2>
+    <button onclick="toggleSidebar()" style="background:none; border:none; color:var(--text-vivid); font-size: 1.5rem;">☰</button>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <div class="nav-header">
+        <h1 style="letter-spacing: -1.5px;">JOMO<span style="color:var(--primary)">TECH</span></h1>
+        <div class="theme-dots">
+            <div class="dot active" style="background:#0f172a;" onclick="setTheme('dark', this)"></div>
+            <div class="dot" style="background:#ffffff; border: 1px solid #ddd;" onclick="setTheme('light', this)"></div>
+            <div class="dot" style="background:#001e3c;" onclick="setTheme('blue', this)"></div>
+        </div>
+        <div style="height: 6px; background: var(--border); border-radius: 3px; margin: 15px 0;">
+            <div id="progress-bar" style="height: 100%; width: 0%; background: var(--primary); border-radius: 3px;"></div>
+        </div>
+        <span id="mastery-pct" style="font-size: 0.7rem; color: var(--primary); font-weight: 800;">0% COMPLETE</span>
+    </div>
+    <div class="phase-list" id="phase-menu"></div>
+</nav>
+
+<main class="main-content">
+    <div id="content-view">
+        <span class="badge" id="current-phase-tag" style="color: var(--primary); font-weight: 800; font-size: 0.75rem;">PHASE 1</span>
+        <h1 id="phase-title" style="font-size: 2.5rem; margin: 10px 0 10px;">Loading...</h1>
+        <p id="phase-intro" style="color: var(--text-dim); margin-bottom: 30px;"></p>
+
+        <div class="glass-card" id="lesson-card">
+            <h3 id="topic-title" style="margin-bottom: 15px; color: var(--accent);">Select a topic to start</h3>
+            <p id="topic-text" style="line-height: 1.7; color: var(--text-dim);">Click on any item in the checklist below to view the direct teaching notes and external resources.</p>
+            <a id="topic-link" href="#" target="_blank" class="resource-link" style="display:none;">View Deep Dive Resource →</a>
+        </div>
+
+        <div class="glass-card">
+            <h3 style="margin-bottom: 20px;">Curriculum Checklist</h3>
+            <div id="skill-checklist"></div>
+        </div>
+
+        <button class="btn btn-exam" onclick="startExam()">Launch Proficiency Exam</button>
+    </div>
+</main>
+
+<aside class="right-panel">
+    <div class="glass-card" style="padding: 20px;">
+        <h4 style="font-size: 0.7rem; color: var(--primary); margin-bottom: 10px;">PHASE SCHEDULE</h4>
+        <table class="schedule-table"><tbody id="schedule-body"></tbody></table>
+    </div>
+
+    <div class="glass-card" style="padding: 20px;">
+        <h4 style="font-size: 0.7rem; color: var(--primary); margin-bottom: 10px;">FOCUS TIMER</h4>
+        <h2 id="timer-display" style="font-size: 1.8rem; color: var(--accent);">25:00</h2>
+        <button class="btn btn-primary" onclick="toggleTimer()" id="timer-btn" style="margin-top:10px; padding:8px; font-size:0.75rem;">Start Session</button>
+    </div>
+
+    <textarea id="notes" style="flex-grow: 1; background: var(--card); border: 1px solid var(--border); border-radius: 16px; color: var(--text-vivid); padding: 15px; resize: none; font-size: 0.85rem;" placeholder="Knowledge Dump..."></textarea>
+</aside>
+
+<div class="exam-overlay" id="exam-engine">
+    <div style="width: 100%; max-width: 600px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <span id="exam-q-idx" style="font-weight: 800; color: var(--primary);">Question 1 of 20</span>
+            <span id="exam-score-live" style="color: var(--success); font-weight: 800;">Score: 0</span>
+        </div>
+        <h2 id="exam-q-text" style="margin-bottom: 30px; line-height: 1.4;"></h2>
+        <div id="exam-options"></div>
+    </div>
+</div>
+
+<script>
+    const roadmap = [
+        { 
+            id: 1, title: "Data Foundations", 
+            intro: "The bedrock of analysis: understanding what data is and how to stay objective.",
+            skills: ["Types of Data", "Descriptive Stats", "Bias Detection", "Sampling Logic", "Data Ethics"],
+            resources: {
+                "Types of Data": "https://www.khanacademy.org/math/statistics-probability/displaying-describing-data",
+                "Descriptive Stats": "https://towardsdatascience.com/statistical-functions-in-python-6963484f74d0",
+                "Bias Detection": "https://www.searchenginejournal.com/data-bias-in-analytics/378272/",
+                "Sampling Logic": "https://vwo.com/blog/sampling-bias/",
+                "Data Ethics": "https://www.tableau.com/learn/articles/data-ethics"
+            },
+            teaching: {
+                "Types of Data": "Data is split into <b>Qualitative</b> (Categorical) and <b>Quantitative</b> (Numerical). Numerical is further split into Discrete (whole numbers) and Continuous (decimals).",
+                "Descriptive Stats": "Mean (average), Median (middle), and Mode (frequent) describe the center. Variance and Standard Deviation describe the spread.",
+                "Bias Detection": "Watch out for <b>Selection Bias</b> (non-representative samples) and <b>Confirmation Bias</b> (looking for data that proves your existing point).",
+                "Sampling Logic": "Random sampling ensures every member of a population has an equal chance of being selected, reducing error.",
+                "Data Ethics": "Always protect user privacy (GDPR/CCPA) and ensure your analysis doesn't marginalize specific groups."
+            }
+        },
+        { 
+            id: 2, title: "Spreadsheet Analytics", 
+            intro: "Mastering Excel/Sheets for rapid data cleaning and prototyping.",
+            skills: ["XLOOKUP", "Pivot Tables", "Power Query", "Array Formulas", "Conditional Logic"],
+            resources: {
+                "XLOOKUP": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+                "Pivot Tables": "https://www.excel-easy.com/data-analysis/pivot-tables.html",
+                "Power Query": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+                "Array Formulas": "https://exceljet.net/glossary/dynamic-array",
+                "Conditional Logic": "https://www.contextures.com/xlfunctions01.html"
+            },
+            teaching: {
+                "XLOOKUP": "The modern replacement for VLOOKUP. It searches a range for a match and returns an item from a second range.",
+                "Pivot Tables": "The fastest way to summarize thousands of rows. Drag fields into Rows and Values to see instant aggregations.",
+                "Power Query": "A built-in ETL tool. Use it to connect, transform, and refresh data without manual copy-pasting.",
+                "Array Formulas": "Formulas that return multiple values. Using the # symbol allows you to reference an entire dynamic range.",
+                "Conditional Logic": "Mastering nested IF statements and IFS() to categorize data based on business rules."
+            }
+        },
+        { 
+            id: 3, title: "SQL Fundamentals", 
+            intro: "Learn the language of the database.",
+            skills: ["SELECT/WHERE", "JOIN Logic", "Aggregations", "Aliasing", "Filtering"],
+            resources: {
+                "SELECT/WHERE": "https://www.w3schools.com/sql/sql_where.asp",
+                "JOIN Logic": "https://sqlbolt.com/lesson/select_queries_with_joins",
+                "Aggregations": "https://mode.com/sql-tutorial/sql-aggregate-functions/",
+                "Aliasing": "https://www.sqltutorial.org/sql-alias/",
+                "Filtering": "https://learnsql.com/blog/sql-filtering-data/"
+            },
+            teaching: {
+                "SELECT/WHERE": "The core of SQL. SELECT picks columns; WHERE filters rows. Use LIKE for pattern matching.",
+                "JOIN Logic": "INNER JOIN finds matches in both tables. LEFT JOIN keeps everything from the first table.",
+                "Aggregations": "SUM, AVG, COUNT, MIN, and MAX. Crucial: always use GROUP BY when using these with non-aggregated columns.",
+                "Aliasing": "Using 'AS' to rename columns for readability or to give a temporary name to a table.",
+                "Filtering": "Using DISTINCT to remove duplicates and BETWEEN/IN to handle ranges and lists efficiently."
+            }
+        },
+        {
+            id: 4, title: "Advanced SQL", 
+            intro: "Handling complex queries and performance tuning.",
+            skills: ["Subqueries", "CTEs", "Window Functions", "Date Functions", "Union All"],
+            resources: {}, teaching: { "CTEs": "Common Table Expressions allow you to create temporary result sets that improve readability." }
+        },
+        {
+            id: 5, title: "Python Basics", 
+            intro: "The programmer's approach to data.",
+            skills: ["Variables", "Data Structures", "Loops", "Functions", "Error Handling"],
+            resources: {}, teaching: { "Functions": "Blocks of code that run when called. Use 'def' to define them." }
+        },
+        {
+            id: 6, title: "Pandas Mastery", 
+            intro: "The industry standard for data manipulation in Python.",
+            skills: ["DataFrames", "Slicing", "Filtering", "Merging", "Groupby"],
+            resources: {}, teaching: { "DataFrames": "The 2D data structure that makes Pandas powerful. Like a spreadsheet for code." }
+        },
+        {
+            id: 7, title: "Numpy & Math", 
+            intro: "High-performance vector calculations.",
+            skills: ["Arrays", "Vectorization", "Broadcasting", "Linear Algebra", "Randomness"],
+            resources: {}, teaching: { "Vectorization": "Performing operations on entire arrays at once without slow loops." }
+        },
+        {
+            id: 8, title: "EDA Techniques", 
+            intro: "Exploratory Data Analysis: finding the story.",
+            skills: ["Missing Data", "Outliers", "Correlations", "Distribution", "Summary Stats"],
+            resources: {}, teaching: { "Outliers": "Data points that differ significantly from others. Can be noise or critical discoveries." }
+        },
+        {
+            id: 9, title: "Data Visualization", 
+            intro: "Communicating insights visually.",
+            skills: ["Matplotlib", "Seaborn", "Chart Selection", "Color Theory", "Dashboards"],
+            resources: {}, teaching: { "Chart Selection": "Choosing the right visual: Bar for categories, Line for time, Scatter for correlation." }
+        },
+        {
+            id: 10, title: "Statistical Modeling", 
+            intro: "Moving from description to prediction.",
+            skills: ["Hypothesis Testing", "P-Values", "Linear Regression", "Multiple Regression", "Confidence Intervals"],
+            resources: {}, teaching: { "P-Values": "A measure of the probability that an observed difference could have occurred by random chance." }
+        },
+        {
+            id: 11, title: "Tableau/PowerBI", 
+            intro: "BI tools for enterprise reporting.",
+            skills: ["Data Connections", "Calculations", "Parameters", "Interactivity", "Publishing"],
+            resources: {}, teaching: { "Interactivity": "Using filters and actions to let users explore the data themselves." }
+        },
+        {
+            id: 12, title: "Machine Learning Foundations", 
+            intro: "An introduction to predictive algorithms.",
+            skills: ["Classification", "Decision Trees", "K-Means", "Train/Test Split", "Overfitting"],
+            resources: {}, teaching: { "Train/Test Split": "Dividing data to ensure the model works on unseen information." }
+        },
+        {
+            id: 13, title: "Big Data & Cloud", 
+            intro: "Scaling analysis to millions of rows.",
+            skills: ["BigQuery", "Snowflake", "ETL Pipelines", "Data Warehousing", "API Integration"],
+            resources: {}, teaching: { "ETL Pipelines": "Extract, Transform, Load: the process of moving data from source to warehouse." }
+        },
+        {
+            id: 14, title: "Portfolio Engineering", 
+            intro: "Showing the world what you can do.",
+            skills: ["Github", "Project Scoping", "Documentation", "Storytelling", "Hosting"],
+            resources: {}, teaching: { "Github": "The resume for the modern data analyst. Host your code and projects here." }
+        },
+        {
+            id: 15, title: "Career Deployment", 
+            intro: "Landing the role and scaling your impact.",
+            skills: ["Case Studies", "Technical Interviews", "Communication", "Domain Knowledge", "Stakeholders"],
+            resources: {}, teaching: { "Stakeholders": "The non-technical people who use your data. Learn to speak their language." }
+        }
+    ];
+
+    // --- APP STATE ---
+    let unlocked = parseInt(localStorage.getItem('da_unlocked_v6')) || 1;
+    let activePhase = unlocked;
+    let currentExamQuestions = [];
+    let currentQIdx = 0;
+    let examScore = 0;
+    let timer; let tLeft = 1500; let tRunning = false;
+
+    // --- CORE LOGIC ---
+    function init() {
+        renderSidebar();
+        loadPhase(activePhase);
+        document.getElementById('notes').value = localStorage.getItem('da_notes_v6') || "";
+        document.getElementById('notes').oninput = (e) => localStorage.setItem('da_notes_v6', e.target.value);
+        updateProgress();
+    }
+
+    function setTheme(theme, el) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+    function renderSidebar() {
+        const menu = document.getElementById('phase-menu');
+        menu.innerHTML = roadmap.map(p => {
+            const isLocked = p.id > unlocked;
+            return `<div class="phase-item ${isLocked ? 'locked' : ''} ${p.id === activePhase ? 'active' : ''}" onclick="${isLocked ? '' : `loadPhase(${p.id})`}"><span>${p.id}.</span> ${p.title} ${isLocked ? '🔒' : ''}</div>`;
+        }).join('');
+    }
+
+    function loadPhase(id) {
+        activePhase = id;
+        const p = roadmap[id-1] || roadmap[0];
+        document.getElementById('current-phase-tag').innerText = `PHASE ${id}`;
+        document.getElementById('phase-title').innerText = p.title;
+        document.getElementById('phase-intro').innerText = p.intro;
+        
+        document.getElementById('topic-title').innerText = "Select a Topic";
+        document.getElementById('topic-text').innerHTML = "Click on any item in the checklist below to see the direct teaching notes.";
+        document.getElementById('topic-link').style.display = 'none';
+
+        document.getElementById('skill-checklist').innerHTML = p.skills.map(s => `
+            <div class="skill-item" onclick="showLesson('${id}', '${s}', this)">
+                <input type="checkbox" onclick="event.stopPropagation()">
+                <span style="flex-grow:1;">${s}</span>
+                <span style="font-size: 0.7rem; color: var(--primary);">LEARN →</span>
+            </div>
+        `).join('');
+
+        const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+        document.getElementById('schedule-body').innerHTML = days.map((d, i) => `
+            <tr><td style="color:var(--primary); font-weight:800; width:60px;">${d}</td><td>${p.skills[i % p.skills.length]}</td></tr>
+        `).join('');
+
+        updateProgress();
+        renderSidebar();
+    }
+
+    function showLesson(phaseId, skill, element) {
+        const p = roadmap[phaseId-1];
+        document.querySelectorAll('.skill-item').forEach(i => i.classList.remove('selected'));
+        element.classList.add('selected');
+
+        document.getElementById('topic-title').innerText = skill;
+        document.getElementById('topic-text').innerHTML = p.teaching[skill] || "Mastery of this module requires practical application. Review official documentation to implement this in a real-world dataset.";
+        
+        const link = p.resources[skill];
+        const linkBtn = document.getElementById('topic-link');
+        if(link) {
+            linkBtn.href = link;
+            linkBtn.style.display = 'inline-block';
+        } else {
+            linkBtn.style.display = 'none';
+        }
+    }
+
+    function updateProgress() {
+        const pct = Math.round((unlocked / 15) * 100);
+        document.getElementById('progress-bar').style.width = pct + "%";
+        document.getElementById('mastery-pct').innerText = `${pct}% COMPLETE`;
+    }
+
+    // --- EXAM ENGINE ---
+    const generateUniqueQuestions = (phaseId) => {
+        const phase = roadmap[phaseId - 1] || roadmap[0];
+        let questions = [];
+        const questionTypes = ["What is the primary risk of neglecting", "Identify the standard practice for", "How does an analyst calculate", "Which tool is best for"];
+        for (let i = 1; i <= 20; i++) {
+            const skill = phase.skills[i % phase.skills.length];
+            questions.push({
+                q: `[Phase ${phaseId}] Question ${i}: ${questionTypes[i % 4]} ${skill}?`,
+                options: [`Optimize ${skill}`, `Apply ${skill} validation`, `Check ${skill} logs`, `Consult ${skill} lead`],
+                correct: (i % 4)
+            });
+        }
+        return questions;
+    };
+
+    function startExam() {
+        currentExamQuestions = generateUniqueQuestions(activePhase);
+        document.getElementById('exam-engine').style.display = 'flex';
+        currentQIdx = 0; examScore = 0;
+        showQuestion();
+    }
+
+    function showQuestion() {
+        if(currentQIdx < 20) {
+            const qData = currentExamQuestions[currentQIdx];
+            document.getElementById('exam-q-idx').innerText = `Question ${currentQIdx + 1} of 20`;
+            document.getElementById('exam-score-live').innerText = `Score: ${examScore}`;
+            document.getElementById('exam-q-text').innerText = qData.q;
+            document.getElementById('exam-options').innerHTML = qData.options.map((o, i) => `
+                <button class="opt-btn" onclick="submitAnswer(${i})">${o}</button>
+            `).join('');
+        } else { finishExam(); }
+    }
+
+    function submitAnswer(idx) {
+        if(idx === currentExamQuestions[currentQIdx].correct) examScore++;
+        currentQIdx++;
+        showQuestion();
+    }
+
+    function finishExam() {
+        const pass = (examScore / 20) >= 0.8;
+        if(pass && activePhase === unlocked && unlocked < 15) {
+            unlocked++;
+            localStorage.setItem('da_unlocked_v6', unlocked);
+        }
+        const msg = pass ? `<h1 style="color:var(--success)">PASSED (${examScore}/20)</h1>` : `<h1 style="color:var(--accent)">FAILED (${examScore}/20)</h1>`;
+        document.getElementById('exam-engine').innerHTML = `<div style="text-align:center;">${msg}<button class="btn btn-primary" style="margin-top:20px;" onclick="location.reload()">Return</button></div>`;
+    }
+
+    function toggleTimer() {
+        if(!tRunning) {
+            timer = setInterval(() => {
+                tLeft--;
+                let m = Math.floor(tLeft/60); let s = tLeft%60;
+                document.getElementById('timer-display').innerText = `${m}:${s < 10 ? '0'+s : s}`;
+                if(tLeft <= 0) clearInterval(timer);
+            }, 1000);
+            document.getElementById('timer-btn').innerText = "Stop Session";
+        } else {
+            clearInterval(timer);
+            document.getElementById('timer-btn').innerText = "Start Session";
+        }
+        tRunning = !tRunning;
+    }
+
+    init();
+</script>
+</body>
+</html>
